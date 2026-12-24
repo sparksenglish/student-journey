@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Sparks Student Journey Playbook</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{--green:#40B858;--act:#2E8F43;--on-act:#fff;--yellow:#F8CC00;--yellow-t:#FFF7D1;--bg:#F3F4F2;--surface:#fff;--line:#DCE5D8;--ink:#1B2A20;--ink-2:#46574B;--ink-3:#6A7B70;--dont:#DC2626;--dont-t:#FDECEC}
+@media (prefers-color-scheme:dark){:root{--green:#5BCB71;--act:#5BCB71;--on-act:#0F1612;--yellow-t:#352D0A;--bg:#0F1612;--surface:#17211B;--line:#2C3B32;--ink:#E7EFE9;--ink-2:#B4C3B9;--ink-3:#8A9B90;--dont:#F87171;--dont-t:#3A1A1A}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:16px;line-height:1.55;display:grid;place-items:center;padding:24px 16px}
+.wrap{width:100%;max-width:440px;display:flex;flex-direction:column;gap:18px;align-items:center}
+.card{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:32px 26px;box-shadow:0 24px 48px -16px rgba(18,23,20,.18);display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.card::before{content:none}
+.logo{height:42px;width:auto;display:block;margin:6px auto 0}
+h1{font-family:inherit;font-weight:700;letter-spacing:-.03em;font-size:28px;line-height:1.15;margin:0;text-align:center}
+p{margin:0;color:var(--ink-2);text-align:center}
+.who{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none;text-transform:uppercase}
+.who small{display:block;color:var(--ink-3);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.who b{display:block;word-break:break-all}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px 16px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.pri{background:var(--act);color:var(--on-act)}.pri:hover{filter:brightness(1.07)}
+.sec{background:var(--surface);color:var(--ink);border-color:var(--line)}.sec:hover{border-color:var(--green)}
+.warn{display:flex;gap:10px;align-items:flex-start;background:var(--dont-t);border:1.5px solid var(--dont);border-radius:14px;padding:12px 14px;color:var(--ink)}
+.warn svg{flex:none;color:var(--dont);margin-top:2px}
+.tip{background:var(--yellow-t);border:1.5px solid var(--yellow);border-radius:14px;padding:10px 14px;font-size:14.5px;color:var(--ink)}
+.foot{font-size:13px;color:var(--ink-3);text-align:center}
+.role{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:var(--yellow-t);color:var(--ink);margin-left:6px}
+svg{width:20px;height:20px}
+.field{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.field:focus{outline:none;border-color:var(--green)}
+.btn[disabled]{opacity:.55;cursor:default}
+.ok{display:block;background:var(--yellow-t);border:1.5px solid var(--yellow);border-radius:14px;padding:12px 14px;font-size:14.5px;color:var(--ink)}
+.stack{display:flex;flex-direction:column;gap:12px}[hidden]{display:none!important}
+a{color:var(--act);font-weight:700}
+.code{letter-spacing:.4em;text-align:center;font-size:22px;font-weight:800}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <img class="logo" alt="Sparks English" src="logo.png">
+    <h1 id="title">Sign in to the playbook</h1>
+    <div class="stack" id="s0" hidden><p>Welcome back. You’re signed in on this device as</p>
+      <div class="who"><span class="av" id="av0"></span><span><small>Email</small><b id="em0"></b></span></div>
+      <button class="btn pri" type="button" id="open0">Open the playbook</button>
+      <button class="btn sec" type="button" id="out0">Use a different email</button></div>
+    <form class="stack" id="s1"><p>Type the email address that was given access. You don’t need a password.</p>
+      <input class="field" id="em" type="email" autocomplete="email" placeholder="name@example.com" aria-label="Your email">
+      <button class="btn pri" type="submit" id="send">Sign in</button></form>
+    <form class="stack" id="s2" hidden><div class="ok">If <b id="emshow"></b> has access, a 6-digit code is on its way to that inbox. It can take a minute. Check your spam folder too.</div>
+      <input class="field code" id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="6-digit code">
+      <button class="btn pri" type="submit" id="verify">Open the playbook</button>
+      <button class="btn sec" type="button" id="back">Use a different email</button></form>
+    <div class="stack" id="s3" hidden><p role="status">Opening the playbook… This can take a few seconds.</p></div>
+    <div class="warn" id="msg" hidden role="alert"><span id="msgt"></span></div>
+    <p class="foot">Need access? Contact L&amp;D.</p>
+  </div>
+  <p class="foot">Sparks English · Internal use only</p>
+</div>
+<script>
+(function(){
+  "use strict";
+  var API="https://script.google.com/macros/s/AKfycbysSdUgatx1xmBxcKztd-WB00-Nsu8KeI2oB1fKjztjdZhDS67gO4jGVkaO4O4NWtLisw/exec",KEY="sjp-web-session";
+  function $(i){return document.getElementById(i);}
+  function saved(v){try{if(v===undefined)return JSON.parse(localStorage.getItem(KEY)||"null");if(v===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}return null;}
+  function tab(v){try{if(v===undefined)return sessionStorage.getItem(KEY);if(v===null)sessionStorage.removeItem(KEY);else sessionStorage.setItem(KEY,v);}catch(e){}return null;}
+  function show(id){["s0","s1","s2","s3"].forEach(function(x){$(x).hidden=x!==id;});}
+  function msg(t){$("msg").hidden=!t;$("msgt").textContent=t||"";}
+  function busy(b,on,label){b.disabled=on;b.textContent=label;}
+  function post(fn,args){return fetch(API,{method:"POST",credentials:"omit",body:JSON.stringify({fn:fn,args:args})}).then(function(r){return r.json();}).then(function(r){if(!r.ok)throw new Error(r.error);return r.data;});}
+  /* Runs inside the playbook page: gives it google.script.run, answered by the same web app. */
+  function bridge(API,KEY){
+    function out(){try{localStorage.removeItem(KEY);sessionStorage.removeItem(KEY);}catch(e){}location.reload();}
+    function run(ok,bad){return new Proxy({},{get:function(_,k){
+      if(k==="withSuccessHandler")return function(f){return run(f,bad);};
+      if(k==="withFailureHandler")return function(f){return run(ok,f);};
+      return function(){fetch(API,{method:"POST",credentials:"omit",body:JSON.stringify({fn:k,args:[].slice.call(arguments)})}).then(function(r){return r.json();}).then(function(r){
+        if(r.ok){if(ok)ok(r.data);return;}if(r.error==="SIGNED_OUT"){out();return;}throw new Error(r.error);}).catch(function(e){if(bad)bad(e);});};}});}
+    window.google={script:{run:run()}};
+  }
+  function open(s){show("s3");msg("");
+    return post("webStart",[s.token]).then(function(d){
+      tab("1");
+      var add="<script>("+bridge+")("+JSON.stringify(API)+","+JSON.stringify(KEY)+");<\/script>";
+      var html=d.html.replace("<head>",function(){return "<head>"+add;});
+      document.open();document.write(html);document.close();
+    }).catch(function(e){
+      if(e.message==="SIGNED_OUT"){saved(null);tab(null);show("s1");msg("Please sign in again.");}
+      else{hello(s);msg("The playbook could not open. Check your internet and try again.");}});}
+  function hello(s){$("em0").textContent=s.email;$("av0").textContent=s.email.charAt(0);show("s0");}
+  function done(r){var s={email:r.email,token:r.token};saved(s);return open(s);}
+  var last="",s=saved();
+  $("open0").onclick=function(){open(saved()||s);};
+  $("out0").onclick=function(){saved(null);tab(null);s=null;msg("");show("s1");$("em").focus();};
+  $("back").onclick=function(){msg("");$("cd").value="";show("s1");};
+  $("s1").onsubmit=function(ev){ev.preventDefault();var b=$("send"),e=$("em").value.trim();msg("");if(!e){msg("Please type your email.");return;}busy(b,true,"Checking…");
+    post("webSignIn",[e]).then(function(r){busy(b,false,"Sign in");if(!r.ok){msg(r.msg);return;}if(r.needCode){last=r.email;$("emshow").textContent=r.email;show("s2");$("cd").focus();return;}return done(r);})
+      .catch(function(){busy(b,false,"Sign in");msg("Something went wrong. Please try again.");});};
+  $("s2").onsubmit=function(ev){ev.preventDefault();var b=$("verify"),c=$("cd").value.replace(/\D/g,"");msg("");if(c.length!==6){msg("The code has 6 numbers.");return;}busy(b,true,"Checking…");
+    post("webVerify",[last,c]).then(function(r){busy(b,false,"Open the playbook");if(!r.ok){msg(r.msg);return;}return done(r);})
+      .catch(function(){busy(b,false,"Open the playbook");msg("Something went wrong. Please try again.");});};
+  if(s&&s.token&&s.email){if(tab())open(s);else hello(s);}
+})();
+</script>
+</body>
+</html>
